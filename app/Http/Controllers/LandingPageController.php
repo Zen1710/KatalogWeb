@@ -18,14 +18,17 @@ class LandingPageController extends Controller
         $property = Properti::with('foto_property')->take(5)->get();
         $mitra = Mitra::all();
 
-        $jumlah = [
-            'Rumah'=>Properti::where('type_properti','Rumah')->count(),
-            'Apartement'=>Properti::where('type_properti','Apartement')->count(),
-            'Villa'=>Properti::where('type_properti','Villa')->count(),
-            'Hotel'=>Properti::where('type_properti','Hotel')->count(),
-            'Agent'=>Agent::all()->count(),
-            'Properti' => Properti::all()->count(),
-        ];
+        $total = Properti::selectRaw('type_properti, count(*) as total')
+            ->groupBy('type_properti')
+            ->pluck('total', 'type_properti');
+
+        $jumlah = [];
+        foreach (['Rumah', 'Apartement', 'Villa', 'Hotel'] as $type) {
+            $jumlah[$type] = $total[$type] ?? 0;
+        }
+        $jumlah['Agent'] = $agent->count();
+        $jumlah['Properti'] = $total->sum();
+
         return view('page.landing_page',compact('mitra','property','jumlah','agent'));
     }
 
