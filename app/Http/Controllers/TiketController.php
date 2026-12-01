@@ -56,7 +56,7 @@ class TiketController extends Controller
      */
     public function edit(string $id)
     {
-        $data = Tiket::find($id);
+        $data = Tiket::findOrFail($id);
         $agen = Agent::all();
         return view('admin.tiket_edit',compact('data','agen'));
     }
@@ -66,7 +66,7 @@ class TiketController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $data = Tiket::find($id);
+        $data = Tiket::findOrFail($id);
         $req_data = $request->validate([
             'agent_id'=>'required',
             'jadwal'=>'required',
@@ -81,7 +81,7 @@ class TiketController extends Controller
      */
     public function destroy(string $id)
     {
-        $data = Tiket::find($id);
+        $data = Tiket::findOrFail($id);
         $data->delete();
         return redirect()->back()->with('success',' Tiket Berhasil di hapus');
     }

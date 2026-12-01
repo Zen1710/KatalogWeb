@@ -71,7 +71,7 @@ class LandingPageController extends Controller
     }
     public function property_details($id)
     {
-        $property = Properti::with(['foto_property','foto_denah'])->find($id);
+        $property = Properti::with(['foto_property','foto_denah'])->findOrFail($id);
         $ulasan = Ulasan::where('properti_id',$id)->get();
         return view('page.property_detail',compact('property','ulasan'));
     }
