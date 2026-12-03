@@ -71,7 +71,7 @@ class PropertiController extends Controller
     public function edit(string $id)
     {
         //
-        $property = Properti::find($id);
+        $property = Properti::findOrFail($id);
         return view('admin.property-edit',compact('property'));
     }
 

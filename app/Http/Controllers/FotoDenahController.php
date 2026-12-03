@@ -59,7 +59,7 @@ class FotoDenahController extends Controller
     public function edit(string $id)
     {
         //
-        $data = FotoDenah::find($id);
+        $data = FotoDenah::findOrFail($id);
         return view('admin.foto_denah-edit',compact('data'));
     }
 
@@ -78,7 +78,7 @@ class FotoDenahController extends Controller
         if($request->hasFile('foto')){
             $data['foto'] = $this->simpanFoto($request->file('foto'), 'foto_denah');
         }
-        $ids= FotoDenah::find($id);
+        $ids= FotoDenah::findOrFail($id);
         FotoDenah::findOrFail($id)->update($data);
         // return redirect()->back();
         return redirect('admin/foto_denah/'.$ids->properti_id)

@@ -59,7 +59,7 @@ class MitraController extends Controller
     public function edit(string $id)
     {
         //
-        $mitra = Mitra::find($id);
+        $mitra = Mitra::findOrFail($id);
         return view('admin.mitra-edit',compact('mitra','id'));
     }
 

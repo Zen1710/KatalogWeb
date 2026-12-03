@@ -56,7 +56,7 @@ class FotoPropertiController extends Controller
     public function edit(string $id)
     {
         //
-        $data = FotoProperti::find($id);
+        $data = FotoProperti::findOrFail($id);
         return view('admin.foto_properti-edit',compact('data'));
     }
 
@@ -75,7 +75,7 @@ class FotoPropertiController extends Controller
         if($request->hasFile('foto')){
             $data['foto'] = $this->simpanFoto($request->file('foto'), 'foto_properti');
         }
-        $ids= FotoProperti::find($id);
+        $ids= FotoProperti::findOrFail($id);
         FotoProperti::findOrFail($id)->update($data);
         // return redirect()->back();
         return redirect('admin/foto_properti/'.$ids->properti_id)

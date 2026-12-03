@@ -57,7 +57,7 @@ class AgentController extends Controller
     public function edit(string $id)
     {
         //
-        $agen = Agent::find($id);
+        $agen = Agent::findOrFail($id);
         return view('admin.agen-edit',compact('agen','id'));
     }
 
