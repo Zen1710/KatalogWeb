@@ -192,7 +192,7 @@
                         </tr>
                         <tr>
                             <td>Tahun Pembuatan </td>
-                            <td>: {{ date('d-m-Y', strtotime($property->tahun_pembuatan)) }}</td>
+                            <td>: {{ date('Y', strtotime($property->tahun_pembuatan)) }}</td>
                         </tr>
                         <tr>
                             <td>Jumlah Kamar Tidur </td>
