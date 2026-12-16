@@ -125,7 +125,6 @@ database/seeders/
   DemoSeeder.php   demo catalog data
   demo/            floor plan and partner logo SVGs used by the seeder
 public/images/ uploaded photos and facility icons
-ekatalog.sql   older raw database dump
 ```
 
 ## Roadmap
