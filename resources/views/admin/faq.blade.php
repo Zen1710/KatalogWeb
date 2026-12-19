@@ -24,7 +24,7 @@
                     <tr>
                         <td>{{$loop->iteration}}</td>
                         <td>{{$item->question}}</td>
-                        <td>{!! $item->answer !!}</td>
+                        <td>{{$item->answer}}</td>
                         <td>
                             <!-- <a href="{{url('admin/faq/'.$item->id.'/edit')}}" class="btn btn-sm btn-primary">Edit</a> -->
                             <form action="{{url('admin/faq/'.$item->id)}}" method="post" class="d-inline" onsubmit="return confirm('Hapus data ini?')">

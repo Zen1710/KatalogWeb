@@ -173,7 +173,7 @@
                         <h3 class="mb-0">Deskripsi</h3>
                     </div>
                     <p class="text-black-50 mt-1">
-                        {!! str_replace("\n","<br>",$property->deskripsi) !!}
+                        {!! nl2br(e($property->deskripsi)) !!}
                     </p>
                 </div>
 
@@ -236,7 +236,7 @@
                         <h3 class="mb-0">Informasi Tambahan</h3>
                     </div>
                     <p class="text-black-50 mt-1">
-                        {!! str_replace("\n","<br>",$property->informasi_tambahan) !!}
+                        {!! nl2br(e($property->informasi_tambahan)) !!}
                     </p>
                 </div>
 

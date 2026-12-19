@@ -28,7 +28,7 @@
             </div>
             <div class="col-lg-6">
                 <p class="text-black-50">
-                    {!! str_replace("\n", '<br>',$about->deskripsi) !!}
+                    {!! nl2br(e($about->deskripsi)) !!}
                 </p>
 
             </div>
